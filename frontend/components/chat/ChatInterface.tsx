@@ -88,7 +88,16 @@ export function ChatInterface({
       setAssistantContent('');
       lastToastKeyRef.current = null;
     },
-    onError: () => {
+    onError: (error) => {
+      const chatId = streamingChatIdRef.current;
+      const partialContent = assistantContentRef.current;
+      if (chatId) {
+        onUpdateLastMessage?.(
+          chatId,
+          partialContent || `Error: ${error.message}`,
+          false
+        );
+      }
       streamingChatIdRef.current = null;
       lastSyncedAssistantContentRef.current = '';
       assistantContentRef.current = '';

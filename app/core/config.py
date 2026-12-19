@@ -36,7 +36,7 @@ class Settings(BaseSettings):
 
     # Groq
     groq_api_key: str | None = Field(default=None, alias="GROQ_API_KEY")
-    groq_model: str = "llama-3.3-70b-versatile"
+    groq_model: str = Field(default="openai/gpt-oss-120b", alias="GROQ_MODEL")
     groq_timeout_seconds: float = 60.0
 
     # Database / cache
@@ -60,7 +60,7 @@ class Settings(BaseSettings):
     chunk_size: int = 1000
     chunk_overlap: int = 150
     top_k_results: int = 5
-    max_context_tokens: int = 8000
+    max_context_tokens: int = 4000
 
     # Rate limits
     rate_limit_requests: int = 60
